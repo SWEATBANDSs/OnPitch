@@ -103,7 +103,7 @@ h3 { font-size: 1.6rem; }
   background: transparent;
   transition: transform .15s ease, background .15s ease, color .15s ease;
 }
-.btn:hover { transform: translateY(-2px) rotate(-1deg); }
+.btn:hover { transform: translateY(-1px); }
 .btn--pink { background: var(--pink); border-color: var(--pink); color: var(--paper); }
 .btn--pink:hover { background: var(--pink-deep); border-color: var(--pink-deep); }
 .btn--ghost:hover { background: var(--paper); color: var(--ink); }
@@ -141,12 +141,6 @@ body::before {
 
 /* Hero */
 .hero { position: relative; overflow: hidden; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); }
-.hero::before {
-  content: ""; position: absolute; inset: auto -10% -30% 40%; height: 70%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--pink) 38%, transparent), transparent);
-  filter: blur(20px);
-  pointer-events: none;
-}
 .hero .wrap {
   position: relative;
   display: grid;
@@ -156,8 +150,7 @@ body::before {
 }
 .hero-logo { width: min(440px, 90%); margin: 0 0 1.5rem -0.5rem; }
 .hero h1 { font-size: clamp(2.6rem, 7.5vw, 5.4rem); }
-.hero h1 .brushword { font-family: var(--f-brush); color: var(--pink); text-transform: none; font-weight: 400; display: inline-block; transform: rotate(-4deg); }
-.hero .lede { font-size: 1.15rem; }
+.hero .lede { font-size: 1.15rem; margin-top: 1.5rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .phone-line {
   margin-top: 1.25rem;
@@ -166,79 +159,33 @@ body::before {
   color: var(--pink);
 }
 .phone-line span { color: var(--paper); font-family: var(--f-body); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.1em; margin-right: 0.5rem; }
-.polaroid {
-  background: var(--paper);
-  padding: 10px 10px 44px;
-  transform: rotate(3deg);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
-  position: relative;
-  max-width: 100%;
-}
-.polaroid img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
-.polaroid figcaption {
-  position: absolute; left: 0; right: 0; bottom: 8px;
-  text-align: center; color: var(--ink); font-family: var(--f-brush); font-size: 1.15rem;
-}
-.polaroid::before {
-  content: ""; position: absolute; top: -14px; left: 50%; width: 110px; height: 28px;
-  transform: translateX(-50%) rotate(-4deg);
-  background: color-mix(in srgb, var(--pink) 75%, transparent);
-}
+.shopfront { margin: 0; border: 3px solid var(--pink); }
+.shopfront img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 @media (max-width: 820px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  .hero .polaroid { max-width: 420px; margin: 0 auto; }
+  .shopfront { max-width: 420px; }
 }
 
-/* Ticker strip */
-.ticker {
-  background: var(--pink);
-  color: var(--paper);
-  transform: rotate(-1.5deg);
-  margin: 0 -2%;
-  overflow: hidden;
-  border-block: 3px solid var(--ink);
-}
-.ticker-track {
-  display: flex; gap: 2.5rem; width: max-content;
-  padding-block: 0.7rem;
-  font-family: var(--f-head); text-transform: uppercase; font-size: 1.6rem; letter-spacing: 0.04em;
-  animation: tick 28s linear infinite;
-}
-.ticker-track span::after { content: "/"; margin-left: 2.5rem; color: var(--ink); }
-@keyframes tick { to { transform: translateX(-50%); } }
 
 /* Sections */
 section { padding-block: clamp(4rem, 9vw, 7rem); }
 .section-head { margin-bottom: 2.5rem; }
 
-/* Menu */
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+/* Menu board: same "> ITEM" style as the shop window decals */
+.board {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem;
+  border-top: 1px solid var(--line);
 }
-@media (max-width: 900px) { .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .menu-grid { grid-template-columns: minmax(0, 1fr); } }
-.menu-item {
-  background: var(--ink);
-  padding: 1.75rem 1.5rem 1.6rem;
-  display: flex; flex-direction: column; gap: 0.6rem;
-  min-width: 0;
-  transition: background .2s ease;
+@media (max-width: 640px) { .board { grid-template-columns: minmax(0, 1fr); } }
+.board li {
+  display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  padding-block: 1.1rem; border-bottom: 1px solid var(--line); min-width: 0;
 }
-.menu-item:hover { background: var(--ink-2); }
-.menu-item .icon { width: 46px; height: 46px; color: var(--pink); }
-.menu-item p { margin: 0; color: var(--muted); }
-.menu-item .tag {
-  align-self: flex-start;
-  font-family: var(--f-brush); color: var(--pink); font-size: 1rem; transform: rotate(-3deg);
-}
-.menu-item--feature { background: var(--pink); }
-.menu-item--feature:hover { background: var(--pink-deep); }
-.menu-item--feature .icon, .menu-item--feature .tag { color: var(--paper); }
-.menu-item--feature p { color: var(--paper); }
+.board li::before { content: ">"; font-family: var(--f-head); color: var(--pink); font-size: 2rem; line-height: 1; }
+.board .name { font-family: var(--f-head); text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; }
+.board .note { color: var(--muted); font-size: 0.95rem; }
+.board .note--pink { color: var(--pink); font-family: var(--f-brush); font-size: 1.05rem; }
 .menu-note {
   margin-top: 1.5rem;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
@@ -256,8 +203,6 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
 }
 .photo-stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
 .photo-stack img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 3px solid var(--paper); }
-.photo-stack img:first-child { transform: rotate(-2.5deg) translateY(1.5rem); }
-.photo-stack img:last-child { transform: rotate(2deg); }
 .facts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.9rem; }
 .facts li { display: flex; gap: 0.9rem; align-items: baseline; }
 .facts li::before { content: ">"; font-family: var(--f-head); color: var(--pink); font-size: 1.3rem; line-height: 1; }
@@ -296,12 +241,11 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
   font-size: 0.98rem;
 }
 .helpline b { font-family: var(--f-head); font-weight: 400; font-size: 1.25rem; letter-spacing: 0.03em; color: var(--pink); }
-.poster img { width: 100%; border: 1px solid var(--line); transform: rotate(1.5deg); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.9); }
+.poster img { width: 100%; border: 1px solid var(--line);  }
 @media (max-width: 820px) { .community .wrap { grid-template-columns: minmax(0, 1fr); } .poster { max-width: 420px; } }
 
 /* Visit */
 .visit { background: var(--pink); color: var(--paper); position: relative; }
-.visit .eyebrow { color: var(--ink); }
 .visit .wrap {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: end;
 }
@@ -321,14 +265,6 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
 .site-footer { padding-block: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
 .site-footer img { height: 40px; width: auto; }
-.socials { display: flex; gap: 0.75rem; }
-.socials a {
-  width: 44px; height: 44px; display: grid; place-items: center;
-  border: 1px solid var(--line); color: var(--paper);
-  transition: background .15s ease, border-color .15s ease;
-}
-.socials a:hover { background: var(--pink); border-color: var(--pink); }
-.socials svg { width: 20px; height: 20px; }
 </style>
 </head>
 <body>
@@ -351,8 +287,8 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
     <div class="wrap">
       <div>
         <img class="hero-logo" src="images/logo.png" alt="The Munch Box" width="593" height="444">
-        <h1 id="hero-title">Loaded boxes. <span class="brushword">Big</span> flavour. Westgate's <span class="swipe">late munch</span>.</h1>
-        <p class="lede">Munch boxes, loaded nachos, burgers and loaded jacket spuds, made fresh on Station Road. Take it away, get it delivered, or grab a booth under the neon.</p>
+        <h1 id="hero-title">Munch boxes, nachos and burgers on <span class="swipe">Station Road</span></h1>
+        <p class="lede">Takeaway and eat-in in Westgate-on-Sea. Phone your order through, or come in and sit down.</p>
         <div class="hero-actions">
           <a class="btn btn--pink" href="tel:01843313106">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
@@ -362,64 +298,30 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
         </div>
         <p class="phone-line"><span>Phone orders</span>01843 313106</p>
       </div>
-      <figure class="polaroid">
-        <img src="images/shopfront.jpg" alt="The Munch Box shopfront on Station Road with pink bistro tables outside" width="1000" height="1333">
-        <figcaption>54 Station Road</figcaption>
-      </figure>
+      <figure class="shopfront"><img src="images/shopfront.jpg" alt="The Munch Box shopfront on Station Road with pink bistro tables outside" width="1000" height="1333"></figure>
+      
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Munch boxes</span><span>Loaded nachos</span><span>Burgers</span><span>Loaded jacket spuds</span><span>Cold drinks</span><span>Eat in or take away</span>
-      <span>Munch boxes</span><span>Loaded nachos</span><span>Burgers</span><span>Loaded jacket spuds</span><span>Cold drinks</span><span>Eat in or take away</span>
-    </div>
-  </div>
-
+  
   <section id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">What we do</p>
         <h2 id="menu-title"><span class="swipe">The menu</span></h2>
-        <p class="lede">Everything's built to order and boxed up hot. Ask at the counter for today's specials.</p>
       </div>
 
-      <div class="menu-grid">
-        <article class="menu-item menu-item--feature">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 24 10l18 8-18 8z"/><path d="M6 18v16l18 8 18-8V18"/><path d="M24 26v16"/></svg>
-          <span class="tag">The house special</span>
-          <h3>Munch Boxes</h3>
-          <p>Our signature. A box loaded with your choice of meat, chips and sauces, stacked high and made for sharing (or not).</p>
-        </article>
-        <article class="menu-item">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 40 24 8l18 32z"/><path d="M15 28h18M19 20h10"/></svg>
-          <h3>Loaded Nachos</h3>
-          <p>Crunchy tortilla chips smothered in melted cheese, salsa, sour cream and jalapeños, with meat toppings if you want them.</p>
-        </article>
-        <article class="menu-item">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20a16 10 0 0 1 32 0z"/><path d="M6 26h36"/><path d="M8 32h32a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/></svg>
-          <h3>Burgers</h3>
-          <p>Proper stacked burgers in a soft bun, dressed your way, with fries on the side.</p>
-        </article>
-        <article class="menu-item">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="28" rx="17" ry="12"/><path d="M13 24c4 3 18 3 22 0"/><path d="M24 16v-6M19 17l-2-5M29 17l2-5"/></svg>
-          <h3>Loaded Jacket Spuds</h3>
-          <p>Fluffy jacket potatoes, split and piled with fillings and cheese. Comfort food, done properly.</p>
-        </article>
-        <article class="menu-item">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h20l-3 34H17z"/><path d="M15 18h18"/><path d="M28 8l4-4"/></svg>
-          <h3>Soft Drinks</h3>
-          <p>Cans, bottles and cold drinks from the fridge to go with your food.</p>
-        </article>
-        <article class="menu-item">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 8h24l-2 14a10 10 0 0 1-20 0z"/><path d="M24 32v10M16 42h16"/></svg>
-          <h3>Bar</h3>
-          <p>Eating in? The bar's open, so you can have a beer or a drink with your munch. Over 18s only, ID may be asked for.</p>
-        </article>
-      </div>
+      
+      <ul class="board">
+        <li><span class="name">Munch Boxes</span><span class="note note--pink">the one we're named after</span></li>
+        <li><span class="name">Loaded Nachos</span></li>
+        <li><span class="name">Burgers</span></li>
+        <li><span class="name">Loaded Jacket Spuds</span></li>
+        <li><span class="name">Soft Drinks</span></li>
+        <li><span class="name">Alcohol</span><span class="note">over 18s, eat-in</span></li>
+      </ul>
 
       <div class="menu-note">
-        <p>For the full menu and today's prices, give us a call or order through your usual delivery app.</p>
+        <p>Call us for the full menu and prices.</p>
         <a class="btn btn--pink" href="tel:01843313106">Call 01843 313106</a>
       </div>
     </div>
@@ -432,13 +334,12 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
         <img src="images/interior-booths.jpg" alt="Green booth seating with a Munch Box cushion, timber ceiling and neon signs" width="1000" height="1333" >
       </div>
       <div>
-        <p class="eyebrow">Pull up a booth</p>
-        <h2 id="inside-title">Eat in <span class="swipe">under the neon</span></h2>
-        <p class="lede">Through the door and down the corridor there's a proper hang-out: timber booths, bare brick, plants on the walls and pink neon everywhere. Bring your mates and stay a while.</p>
+        <h2 id="inside-title">Eat in</h2>
+        <p class="lede">Through the door and down the corridor: timber booths, bare brick, green walls and pink neon.</p>
         <ul class="facts">
           <li>Booths and bench seating inside</li>
-          <li>Bistro tables out front when the sun's out</li>
-          <li>Bar for drinks with your food</li>
+          <li>Tables out front</li>
+          <li>Bar</li>
           <li>Takeaway and phone orders welcome</li>
         </ul>
       </div>
@@ -471,7 +372,6 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
   <section id="visit" class="visit" aria-labelledby="visit-title">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Come and munch</p>
         <h2 id="visit-title">Find us on Station Road</h2>
         <address>
           The Munch Box<br>
@@ -501,15 +401,7 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
   <div class="wrap">
     <img src="images/logo.png" alt="The Munch Box" width="593" height="444" >
     <p style="margin:0">54 Station Road, Westgate-on-Sea · 01843 313106</p>
-    <div class="socials">
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-      </a>
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.6C11.5 2 11 4 11 6v2H9v3h2v11h3V11h2.5l.5-3z"/></svg>
-      </a>
-    </div>
-  </div>
+      </div>
 </footer>
 
 </body>
