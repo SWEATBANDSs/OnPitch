@@ -367,6 +367,35 @@ body.has-basket { padding-bottom: 5rem; }
 .done-call { background: var(--pink); padding: 1rem 1.2rem; display: grid; gap: 0.2rem; }
 .done-call .big { font-family: var(--f-head); font-size: 2.2rem; line-height: 1; user-select: all; }
 .toast { white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 25; background: var(--paper); color: var(--ink); padding: 0.5rem 1rem; font-weight: 700; }
+
+.basket-icon {
+  position: relative; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
+  background: transparent; color: var(--paper); border: 2px solid var(--paper);
+}
+.basket-icon:hover { border-color: var(--pink); color: var(--pink); }
+.basket-icon svg { width: 22px; height: 22px; }
+.badge {
+  position: absolute; top: -8px; right: -8px; min-width: 20px; height: 20px; padding: 0 5px;
+  display: grid; place-items: center; border-radius: 10px;
+  background: var(--pink); color: var(--paper); font-family: var(--f-body); font-weight: 700; font-size: 0.75rem; line-height: 1;
+  border: 2px solid var(--ink); letter-spacing: 0;
+}
+.add-wrap { display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.add { position: relative; }
+.box .add-wrap { align-self: flex-start; margin-top: auto; justify-content: flex-start; }
+.box .add { margin-top: 0; }
+.price-list li .add-wrap { grid-column: 2; grid-row: 1 / span 2; }
+.rm {
+  font: inherit; font-family: var(--f-head); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.95rem;
+  background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 0.35rem 0.75rem 0.3rem; cursor: pointer;
+}
+.rm:hover { color: var(--paper); border-color: var(--paper); }
+.rm--big { font-size: 1.15rem; padding: 0.8rem 1.1rem 0.75rem; }
+#loaded-add { position: relative; }
+.sauce-chips li { display: inline-flex; }
+.chip-add.in { background: var(--pink); }
+.chip-rm { font: inherit; font-size: 0.92rem; background: var(--pink-deep); color: var(--paper); border: 0; padding: 0.3rem 0.55rem; cursor: pointer; }
+.chip-rm:hover { background: var(--paper); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -379,6 +408,10 @@ body.has-basket { padding-bottom: 5rem; }
       <a href="#inside">Eat in</a>
       <a href="#community">Community</a>
       <a href="#visit">Find us</a>
+      <button type="button" class="basket-icon" id="header-basket" aria-label="Basket, 0 items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5z"/><path d="M8 9l4-6 4 6"/><path d="M9 13v4M15 13v4"/></svg>
+        <span class="badge" id="header-count" hidden>0</span>
+      </button>
       <a class="btn btn--pink" href="tel:01843313106">Call 01843 313106</a>
     </nav>
   </div>
@@ -396,7 +429,7 @@ body.has-basket { padding-bottom: 5rem; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
             Phone your order
           </a>
-          <a class="btn btn--ghost" href="#menu">See the menu</a>
+          <a class="btn btn--ghost" href="#menu">Order online</a>
         </div>
         <p class="phone-line"><span>Phone orders</span>01843 313106</p>
       </div>
@@ -442,7 +475,7 @@ body.has-basket { padding-bottom: 5rem; }
             <label class="step" for="loaded-sauce"><b>3</b> Choose a sauce</label>
             <div class="builder-row">
               <select id="loaded-sauce" name="sauce"><option>Chilli Jam</option><option>Sweet Chilli</option><option>Onion Chutney</option><option>Horseradish</option><option>Blue Cheese</option><option>HOT Chilli</option><option>BBQ</option><option>Sriracha</option><option>American Mustard</option><option>English Mustard</option><option>Mayo</option><option>Garlic Mayo</option><option>Tomato Ketchup</option><option>Buttermilk Ranch</option><option>Coronation Mayo</option><option>Brown Sauce</option><option>Burger Relish</option><option>Buffalo</option><option>Burger Sauce</option></select>
-              <button type="submit" class="btn btn--pink">+ Add loaded · £14.95</button>
+              <span class="add-wrap"><button type="button" class="rm rm--big" data-rm-prefix="Loaded " hidden>− Remove</button><button type="submit" class="btn btn--pink" id="loaded-add">+ Add loaded · £14.95<span class="badge" hidden>0</span></button></span>
             </div>
           </div>
         </form>
@@ -659,8 +692,51 @@ body.has-basket { padding-bottom: 5rem; }
     }).join('');
   }
 
+  function qtyOf(name) { return basket.reduce(function (n, i) { return n + (i.name === name ? i.qty : 0); }, 0); }
+  function qtyPrefix(pre) { return basket.reduce(function (n, i) { return n + (i.name.indexOf(pre) === 0 ? i.qty : 0); }, 0); }
+  function removeOne(match) {
+    for (var k = basket.length - 1; k >= 0; k--) {
+      if (match(basket[k])) { basket[k].qty--; if (basket[k].qty <= 0) basket.splice(k, 1); break; }
+    }
+    save(); render();
+  }
+
+  // Give every add button a remove button and a count badge
+  document.querySelectorAll('button.add[data-name]').forEach(function (b) {
+    var w = document.createElement('span'); w.className = 'add-wrap';
+    b.parentNode.insertBefore(w, b);
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'rm'; r.hidden = true;
+    r.dataset.rm = b.dataset.name; r.textContent = '− Remove';
+    r.setAttribute('aria-label', 'Remove one ' + b.dataset.name);
+    var badge = document.createElement('span'); badge.className = 'badge'; badge.hidden = true;
+    b.appendChild(badge);
+    w.appendChild(r); w.appendChild(b);
+  });
+  document.querySelectorAll('button.chip-add[data-name]').forEach(function (b) {
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'chip-rm'; r.hidden = true;
+    r.dataset.rm = b.dataset.name; r.textContent = '×';
+    r.setAttribute('aria-label', 'Remove one ' + b.dataset.name.replace('Sauce pot: ', '') + ' pot');
+    b.parentNode.appendChild(r);
+  });
+
   function render() {
     var n = count();
+    document.querySelectorAll('button.add[data-name]').forEach(function (b) {
+      var q = qtyOf(b.dataset.name), badge = b.querySelector('.badge');
+      badge.hidden = q === 0; badge.textContent = q;
+      b.parentNode.querySelector('.rm').hidden = q === 0;
+    });
+    document.querySelectorAll('button.chip-add[data-name]').forEach(function (b) {
+      var q = qtyOf(b.dataset.name);
+      b.classList.toggle('in', q > 0);
+      b.textContent = (q ? '' : '+ ') + b.dataset.name.replace('Sauce pot: ', '') + (q > 1 ? ' ×' + q : '');
+      b.parentNode.querySelector('.chip-rm').hidden = q === 0;
+    });
+    var lq = qtyPrefix('Loaded '), lb = document.querySelector('#loaded-add .badge');
+    lb.hidden = lq === 0; lb.textContent = lq;
+    document.querySelector('[data-rm-prefix]').hidden = lq === 0;
+    $('header-count').hidden = n === 0; $('header-count').textContent = n;
+    $('header-basket').setAttribute('aria-label', 'Basket, ' + n + (n === 1 ? ' item' : ' items'));
     document.body.classList.toggle('has-basket', n > 0);
     $('basket-bar').hidden = n === 0;
     $('bar-sum').textContent = n + (n === 1 ? ' item' : ' items') + ' · ' + gbp(total());
@@ -682,6 +758,10 @@ body.has-basket { padding-bottom: 5rem; }
   function close() { $('drawer').hidden = true; $('drawer-back').hidden = true; }
 
   document.addEventListener('click', function (e) {
+    var rm = e.target.closest('[data-rm]');
+    if (rm) { var nm = rm.dataset.rm; removeOne(function (i) { return i.name === nm; }); return; }
+    var rp = e.target.closest('[data-rm-prefix]');
+    if (rp) { var pre = rp.dataset.rmPrefix; removeOne(function (i) { return i.name.indexOf(pre) === 0; }); return; }
     var b = e.target.closest('[data-price]');
     if (b && b.dataset.name) {
       add(b.dataset.name, parseInt(b.dataset.price, 10));
@@ -702,6 +782,7 @@ body.has-basket { padding-bottom: 5rem; }
   });
 
   $('open-basket').addEventListener('click', open);
+  $('header-basket').addEventListener('click', open);
   $('close-basket').addEventListener('click', close);
   $('drawer-back').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('drawer').hidden) close(); });
