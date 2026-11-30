@@ -26,6 +26,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 body {
@@ -296,6 +297,76 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
 .site-footer { padding-block: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
 .site-footer img { height: 40px; width: auto; }
+
+/* Basket */
+.add {
+  font: inherit; font-family: var(--f-head); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.95rem;
+  background: transparent; color: var(--paper); border: 1px solid var(--pink); padding: 0.35rem 0.75rem 0.3rem; cursor: pointer;
+  transition: background .15s ease;
+}
+.add:hover, .add.added { background: var(--pink); }
+.box .add { align-self: flex-start; margin-top: auto; }
+.box p { margin-bottom: 0.5rem; }
+.price-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; }
+.price-list li .add { grid-column: 2; grid-row: 1 / span 2; }
+.chip-add { font: inherit; font-size: 0.92rem; color: var(--paper); background: var(--ink-2); border: 0; padding: 0.3rem 0.65rem; cursor: pointer; }
+.sauce-chips li { padding: 0; }
+.chip-add:hover, .chip-add.added { background: var(--pink); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pick { cursor: pointer; }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick span { display: block; border: 1px solid var(--line); padding: 0.35rem 0.75rem; font-weight: 500; background: var(--ink-2); }
+.pick input:checked + span { background: var(--pink); border-color: var(--pink); }
+.pick input:focus-visible + span { outline: 3px solid var(--paper); outline-offset: 2px; }
+.builder-foot { grid-column: 1 / -1; }
+.builder-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+select, input[type=text], input[type=tel], textarea {
+  font: inherit; color: var(--paper); background: var(--ink-2); border: 1px solid var(--line); padding: 0.6rem 0.75rem; border-radius: 0; min-width: 0;
+}
+select:focus, input:focus, textarea:focus { border-color: var(--pink); outline: none; }
+
+.basket-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: var(--pink); color: var(--paper);
+  padding: 0.75rem max(16px, env(safe-area-inset-right, 0px)) calc(0.75rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+}
+.basket-bar .inner { max-width: var(--wrap); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.basket-bar .sum { font-family: var(--f-head); text-transform: uppercase; font-size: 1.3rem; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
+.basket-bar .btn { background: var(--ink); border-color: var(--ink); }
+body.has-basket { padding-bottom: 5rem; }
+
+.drawer-back { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.6); }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 31; width: min(460px, 100%);
+  background: var(--ink); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px);
+}
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { font-size: 2rem; }
+.x { font: inherit; background: none; border: 1px solid var(--line); color: var(--paper); width: 40px; height: 40px; cursor: pointer; font-size: 1.3rem; line-height: 1; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 1.25rem; display: grid; gap: 1.25rem; align-content: start; }
+.drawer-foot { border-top: 1px solid var(--line); padding: 1rem 1.25rem; display: grid; gap: 0.75rem; }
+.total-row { display: flex; justify-content: space-between; font-family: var(--f-head); text-transform: uppercase; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.drawer-foot .btn { justify-content: center; }
+.basket-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.basket-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+.basket-list .bn { font-weight: 700; }
+.basket-list .bo { color: var(--muted); font-size: 0.9rem; grid-column: 1; }
+.basket-list .bp { font-family: var(--f-head); font-size: 1.2rem; color: var(--pink); text-align: right; font-variant-numeric: tabular-nums; }
+.qty { display: flex; align-items: center; gap: 0.5rem; grid-column: 2; justify-self: end; }
+.qty button { font: inherit; width: 32px; height: 32px; background: var(--ink-2); color: var(--paper); border: 1px solid var(--line); cursor: pointer; font-size: 1.1rem; }
+.qty span { min-width: 1.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); }
+.field { display: grid; gap: 0.35rem; }
+.field label, .field legend { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.field .err { color: var(--pink); font-size: 0.9rem; }
+.seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.done-ref { font-family: var(--f-head); font-size: 2.6rem; color: var(--pink); line-height: 1; }
+.done-call { background: var(--pink); padding: 1rem 1.2rem; display: grid; gap: 0.2rem; }
+.done-call .big { font-family: var(--f-head); font-size: 2.2rem; line-height: 1; user-select: all; }
+.toast { white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 25; background: var(--paper); color: var(--ink); padding: 0.5rem 1rem; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -347,48 +418,55 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
       <div class="menu-block" id="munch-boxes">
         <div class="block-head"><h3>Munch Boxes</h3><p>All loaded come topped with chillis, spring onion, crispy onion, sesame seeds, nacho sauce and a sauce of your choice.</p></div>
         <div class="boxes">
-<article class="box"><div class="box-top"><h4>The Original</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 burger, 1 wing, pulled pork, 2 onion rings, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The 420</h4><span class="pr">£10.95</span></div><span class="serves">Serves 1</span><p>1 burger, pulled pork, 2 wings, 2 onion rings, mac &amp; cheese, corn, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The Kebab</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>Lamb donner, chicken donner, kofte, flatbread, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The Chicken</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 chicken burger, 4 chicken strips, 6 popcorn chicken, 2 wings, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The HOT Box</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 chilli burger, 2 wings, 2 chicken strips, chicken donner, lamb donner, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The Veggie</h4><span class="pr">£7.95</span></div><span class="serves">Serves 1</span><p>1 veggie burger, 1 halloumi, 2 onion rings, 2 mozzarella sticks, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The BIG Cheese Box</h4><span class="pr">£7.95</span></div><span class="serves">Serves 1</span><p>Mac &amp; cheese, 2 chicken strips, 2 halloumi, 2 mozzarella sticks, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The Combo</h4><span class="pr">£15.95</span></div><span class="serves">Serves 2</span><p>2 burgers, pulled pork, 2 wings, 4 halloumi, 4 mozzarella sticks, 2 corn, 4 onion rings, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The Boneless</h4><span class="pr">£15.95</span></div><span class="serves">Serves 2</span><p>2 chicken burgers, 10 popcorn chicken, 6 nuggets, 6 chicken strips, 6 mozzarella sticks, mac &amp; cheese, 2 corn, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The Meaty</h4><span class="pr">£25.95</span></div><span class="serves">Serves 3</span><p>1 burger, 1 chilli burger, 1 chicken burger, 6 wings, pulled pork, pulled chicken, 6 onion rings, 6 boneless strips, 6 mozzarella sticks, 6 halloumi, 3 corn, coleslaw, fries</p></article>
-<article class="box"><div class="box-top"><h4>The Burger Box</h4><span class="pr">£19.95</span></div><span class="serves">Serves 4</span><p>1 pulled pork burger, 1 chilli burger, 1 chicken burger, 1 cheeseburger, loaded fries, coleslaw</p></article>
+<article class="box"><div class="box-top"><h4>The Original</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 burger, 1 wing, pulled pork, 2 onion rings, coleslaw, fries</p><button type="button" class="add" data-name="The Original" data-price="895" aria-label="Add The Original to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The 420</h4><span class="pr">£10.95</span></div><span class="serves">Serves 1</span><p>1 burger, pulled pork, 2 wings, 2 onion rings, mac &amp; cheese, corn, coleslaw, fries</p><button type="button" class="add" data-name="The 420" data-price="1095" aria-label="Add The 420 to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The Kebab</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>Lamb donner, chicken donner, kofte, flatbread, coleslaw, fries</p><button type="button" class="add" data-name="The Kebab" data-price="895" aria-label="Add The Kebab to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The Chicken</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 chicken burger, 4 chicken strips, 6 popcorn chicken, 2 wings, coleslaw, fries</p><button type="button" class="add" data-name="The Chicken" data-price="895" aria-label="Add The Chicken to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The HOT Box</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 chilli burger, 2 wings, 2 chicken strips, chicken donner, lamb donner, coleslaw, fries</p><button type="button" class="add" data-name="The HOT Box" data-price="895" aria-label="Add The HOT Box to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The Veggie</h4><span class="pr">£7.95</span></div><span class="serves">Serves 1</span><p>1 veggie burger, 1 halloumi, 2 onion rings, 2 mozzarella sticks, coleslaw, fries</p><button type="button" class="add" data-name="The Veggie" data-price="795" aria-label="Add The Veggie to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The BIG Cheese Box</h4><span class="pr">£7.95</span></div><span class="serves">Serves 1</span><p>Mac &amp; cheese, 2 chicken strips, 2 halloumi, 2 mozzarella sticks, coleslaw, fries</p><button type="button" class="add" data-name="The BIG Cheese Box" data-price="795" aria-label="Add The BIG Cheese Box to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The Combo</h4><span class="pr">£15.95</span></div><span class="serves">Serves 2</span><p>2 burgers, pulled pork, 2 wings, 4 halloumi, 4 mozzarella sticks, 2 corn, 4 onion rings, coleslaw, fries</p><button type="button" class="add" data-name="The Combo" data-price="1595" aria-label="Add The Combo to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The Boneless</h4><span class="pr">£15.95</span></div><span class="serves">Serves 2</span><p>2 chicken burgers, 10 popcorn chicken, 6 nuggets, 6 chicken strips, 6 mozzarella sticks, mac &amp; cheese, 2 corn, coleslaw, fries</p><button type="button" class="add" data-name="The Boneless" data-price="1595" aria-label="Add The Boneless to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The Meaty</h4><span class="pr">£25.95</span></div><span class="serves">Serves 3</span><p>1 burger, 1 chilli burger, 1 chicken burger, 6 wings, pulled pork, pulled chicken, 6 onion rings, 6 boneless strips, 6 mozzarella sticks, 6 halloumi, 3 corn, coleslaw, fries</p><button type="button" class="add" data-name="The Meaty" data-price="2595" aria-label="Add The Meaty to basket">+ Add</button></article>
+<article class="box"><div class="box-top"><h4>The Burger Box</h4><span class="pr">£19.95</span></div><span class="serves">Serves 4</span><p>1 pulled pork burger, 1 chilli burger, 1 chicken burger, 1 cheeseburger, loaded fries, coleslaw</p><button type="button" class="add" data-name="The Burger Box" data-price="1995" aria-label="Add The Burger Box to basket">+ Add</button></article>
 <a class="box box--call" href="tel:01843313106"><span class="call-label">Phone orders</span><span class="call-num">01843 313106</span></a>
         </div>
       </div>
 
       <div class="menu-block loaded" id="loaded">
         <div class="block-head"><h3>Loaded <span class="pr-big">£14.95</span></h3><p>Topped with chillis, spring onion, crispy onion, sesame seeds, nacho sauce and a sauce of your choice.</p></div>
-        <div class="builder">
-          <div><p class="step"><b>1</b> Choose a base</p><ul class="chips"><li>Fries</li><li>Nachos</li><li>Mac &amp; Cheese</li><li>Jacket Potato</li></ul></div>
-          <div><p class="step"><b>2</b> Choose a topping</p><ul class="chips"><li>Cheese &amp; Bacon</li><li>Southern Fried</li><li>Pulled Pork</li><li>Cheeseburger</li><li>Chicken Donner</li><li>Halloumi</li><li>Lamb Donner</li><li>Steak &amp; Cheese</li><li>Mixed Donner</li><li>Mac &amp; Cheese</li><li>Pulled Chicken</li><li>Blue Cheese &amp; Bacon</li></ul></div>
-        </div>
+        <form class="builder" id="loaded-form">
+          <fieldset><legend class="step"><b>1</b> Choose a base</legend><div class="chips"><label class="pick"><input type="radio" name="base" value="Fries" checked><span>Fries</span></label><label class="pick"><input type="radio" name="base" value="Nachos"><span>Nachos</span></label><label class="pick"><input type="radio" name="base" value="Mac &amp; Cheese"><span>Mac &amp; Cheese</span></label><label class="pick"><input type="radio" name="base" value="Jacket Potato"><span>Jacket Potato</span></label></div></fieldset>
+          <fieldset><legend class="step"><b>2</b> Choose a topping</legend><div class="chips"><label class="pick"><input type="radio" name="topping" value="Cheese &amp; Bacon" checked><span>Cheese &amp; Bacon</span></label><label class="pick"><input type="radio" name="topping" value="Southern Fried"><span>Southern Fried</span></label><label class="pick"><input type="radio" name="topping" value="Pulled Pork"><span>Pulled Pork</span></label><label class="pick"><input type="radio" name="topping" value="Cheeseburger"><span>Cheeseburger</span></label><label class="pick"><input type="radio" name="topping" value="Chicken Donner"><span>Chicken Donner</span></label><label class="pick"><input type="radio" name="topping" value="Halloumi"><span>Halloumi</span></label><label class="pick"><input type="radio" name="topping" value="Lamb Donner"><span>Lamb Donner</span></label><label class="pick"><input type="radio" name="topping" value="Steak &amp; Cheese"><span>Steak &amp; Cheese</span></label><label class="pick"><input type="radio" name="topping" value="Mixed Donner"><span>Mixed Donner</span></label><label class="pick"><input type="radio" name="topping" value="Mac &amp; Cheese"><span>Mac &amp; Cheese</span></label><label class="pick"><input type="radio" name="topping" value="Pulled Chicken"><span>Pulled Chicken</span></label><label class="pick"><input type="radio" name="topping" value="Blue Cheese &amp; Bacon"><span>Blue Cheese &amp; Bacon</span></label></div></fieldset>
+          <div class="builder-foot">
+            <label class="step" for="loaded-sauce"><b>3</b> Choose a sauce</label>
+            <div class="builder-row">
+              <select id="loaded-sauce" name="sauce"><option>Chilli Jam</option><option>Sweet Chilli</option><option>Onion Chutney</option><option>Horseradish</option><option>Blue Cheese</option><option>HOT Chilli</option><option>BBQ</option><option>Sriracha</option><option>American Mustard</option><option>English Mustard</option><option>Mayo</option><option>Garlic Mayo</option><option>Tomato Ketchup</option><option>Buttermilk Ranch</option><option>Coronation Mayo</option><option>Brown Sauce</option><option>Burger Relish</option><option>Buffalo</option><option>Burger Sauce</option></select>
+              <button type="submit" class="btn btn--pink">+ Add loaded · £14.95</button>
+            </div>
+          </div>
+        </form>
       </div>
 
       <div class="menu-cols">
         <div class="menu-block" id="burgers">
           <div class="block-head"><h3>Burgers</h3><p>All burgers come with cheese, salad, sauce and small fries.</p></div>
-          <ul class="price-list"><li><div class="line"><span class="n">Classic</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 patty, cheese</p></li><li><div class="line"><span class="n">Double</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 patties, cheese</p></li><li><div class="line"><span class="n">Triple</span><span class="dots" aria-hidden="true"></span><span class="pr">£10.95</span></div><p class="d">3 patties, cheese</p></li><li><div class="line"><span class="n">The BIG Cheese</span><span class="dots" aria-hidden="true"></span><span class="pr">£12.95</span></div><p class="d">4 patties, cheese</p></li><li><div class="line"><span class="n">The Hog &amp; Bull</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 patty, 4 bacon, cheese</p></li><li><div class="line"><span class="n">The Crispy Chick</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 chicken thigh, cheese</p></li><li><div class="line"><span class="n">Double Crispy Chick</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 chicken thighs, cheese</p></li><li><div class="line"><span class="n">The Dirty Bird</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 chicken thigh, 4 bacon, cheese</p></li><li><div class="line"><span class="n">The Oumi Burger</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">1 thick slice of halloumi, cheese</p></li><li><div class="line"><span class="n">The McDaddy</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, mac &amp; cheese</p></li><li><div class="line"><span class="n">The Green Machine</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">1 veggie patty</p></li><li><div class="line"><span class="n">Chilli Burger</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 patty, cheese</p></li><li><div class="line"><span class="n">Double Chilli</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 patties, cheese</p></li><li><div class="line"><span class="n">Pulled Pork</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, pulled pork, cheese</p></li><li><div class="line"><span class="n">Pulled Chicken</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, pulled chicken, cheese</p></li></ul>
+          <ul class="price-list"><li><div class="line"><span class="n">Classic</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 patty, cheese</p><button type="button" class="add" data-name="Classic burger" data-price="695" aria-label="Add Classic to basket">+ Add</button></li><li><div class="line"><span class="n">Double</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 patties, cheese</p><button type="button" class="add" data-name="Double burger" data-price="895" aria-label="Add Double to basket">+ Add</button></li><li><div class="line"><span class="n">Triple</span><span class="dots" aria-hidden="true"></span><span class="pr">£10.95</span></div><p class="d">3 patties, cheese</p><button type="button" class="add" data-name="Triple burger" data-price="1095" aria-label="Add Triple to basket">+ Add</button></li><li><div class="line"><span class="n">The BIG Cheese</span><span class="dots" aria-hidden="true"></span><span class="pr">£12.95</span></div><p class="d">4 patties, cheese</p><button type="button" class="add" data-name="The BIG Cheese burger" data-price="1295" aria-label="Add The BIG Cheese to basket">+ Add</button></li><li><div class="line"><span class="n">The Hog &amp; Bull</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 patty, 4 bacon, cheese</p><button type="button" class="add" data-name="The Hog &amp; Bull burger" data-price="795" aria-label="Add The Hog &amp; Bull to basket">+ Add</button></li><li><div class="line"><span class="n">The Crispy Chick</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 chicken thigh, cheese</p><button type="button" class="add" data-name="The Crispy Chick burger" data-price="695" aria-label="Add The Crispy Chick to basket">+ Add</button></li><li><div class="line"><span class="n">Double Crispy Chick</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 chicken thighs, cheese</p><button type="button" class="add" data-name="Double Crispy Chick burger" data-price="895" aria-label="Add Double Crispy Chick to basket">+ Add</button></li><li><div class="line"><span class="n">The Dirty Bird</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 chicken thigh, 4 bacon, cheese</p><button type="button" class="add" data-name="The Dirty Bird burger" data-price="795" aria-label="Add The Dirty Bird to basket">+ Add</button></li><li><div class="line"><span class="n">The Oumi Burger</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">1 thick slice of halloumi, cheese</p><button type="button" class="add" data-name="The Oumi Burger" data-price="595" aria-label="Add The Oumi Burger to basket">+ Add</button></li><li><div class="line"><span class="n">The McDaddy</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, mac &amp; cheese</p><button type="button" class="add" data-name="The McDaddy burger" data-price="895" aria-label="Add The McDaddy to basket">+ Add</button></li><li><div class="line"><span class="n">The Green Machine</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">1 veggie patty</p><button type="button" class="add" data-name="The Green Machine burger" data-price="595" aria-label="Add The Green Machine to basket">+ Add</button></li><li><div class="line"><span class="n">Chilli Burger</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 patty, cheese</p><button type="button" class="add" data-name="Chilli Burger" data-price="695" aria-label="Add Chilli Burger to basket">+ Add</button></li><li><div class="line"><span class="n">Double Chilli</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 patties, cheese</p><button type="button" class="add" data-name="Double Chilli burger" data-price="895" aria-label="Add Double Chilli to basket">+ Add</button></li><li><div class="line"><span class="n">Pulled Pork</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, pulled pork, cheese</p><button type="button" class="add" data-name="Pulled Pork burger" data-price="895" aria-label="Add Pulled Pork to basket">+ Add</button></li><li><div class="line"><span class="n">Pulled Chicken</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, pulled chicken, cheese</p><button type="button" class="add" data-name="Pulled Chicken burger" data-price="895" aria-label="Add Pulled Chicken to basket">+ Add</button></li></ul>
         </div>
         <div>
           <div class="menu-block" id="box-meals">
             <div class="block-head"><h3>Box Meals</h3><p>All sets come with a can of drink.</p></div>
-            <ul class="price-list"><li><div class="line"><span class="n">Set 1</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">3 chicken wings, fries</p></li><li><div class="line"><span class="n">Set 2</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">3 boneless strips, fries</p></li><li><div class="line"><span class="n">Set 3</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">2 wings, 2 boneless strips, fries</p></li><li><div class="line"><span class="n">Set 4</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">10 popcorn chicken, fries</p></li><li><div class="line"><span class="n">Set 5</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">6 nuggets, fries</p></li><li><div class="line"><span class="n">Set 6</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">10 popcorn chicken, 5 nuggets, fries</p></li><li><div class="line"><span class="n">Set 7</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 wing, 1 boneless strip, 10 popcorn chicken, 2 nuggets, fries</p></li></ul>
+            <ul class="price-list"><li><div class="line"><span class="n">Set 1</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">3 chicken wings, fries</p><button type="button" class="add" data-name="Box Meal Set 1" data-price="595" aria-label="Add Set 1 to basket">+ Add</button></li><li><div class="line"><span class="n">Set 2</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">3 boneless strips, fries</p><button type="button" class="add" data-name="Box Meal Set 2" data-price="595" aria-label="Add Set 2 to basket">+ Add</button></li><li><div class="line"><span class="n">Set 3</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">2 wings, 2 boneless strips, fries</p><button type="button" class="add" data-name="Box Meal Set 3" data-price="595" aria-label="Add Set 3 to basket">+ Add</button></li><li><div class="line"><span class="n">Set 4</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">10 popcorn chicken, fries</p><button type="button" class="add" data-name="Box Meal Set 4" data-price="595" aria-label="Add Set 4 to basket">+ Add</button></li><li><div class="line"><span class="n">Set 5</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">6 nuggets, fries</p><button type="button" class="add" data-name="Box Meal Set 5" data-price="595" aria-label="Add Set 5 to basket">+ Add</button></li><li><div class="line"><span class="n">Set 6</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">10 popcorn chicken, 5 nuggets, fries</p><button type="button" class="add" data-name="Box Meal Set 6" data-price="695" aria-label="Add Set 6 to basket">+ Add</button></li><li><div class="line"><span class="n">Set 7</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 wing, 1 boneless strip, 10 popcorn chicken, 2 nuggets, fries</p><button type="button" class="add" data-name="Box Meal Set 7" data-price="795" aria-label="Add Set 7 to basket">+ Add</button></li></ul>
           </div>
           <div class="menu-block" id="sauces">
             <div class="block-head"><h3>Sauces <span class="pr-big">50p a pot</span></h3></div>
-            <ul class="chips chips--small"><li>Chilli Jam</li><li>Sweet Chilli</li><li>Onion Chutney</li><li>Horseradish</li><li>Blue Cheese</li><li>HOT Chilli</li><li>BBQ</li><li>Sriracha</li><li>American Mustard</li><li>English Mustard</li><li>Mayo</li><li>Garlic Mayo</li><li>Tomato Ketchup</li><li>Buttermilk Ranch</li><li>Coronation Mayo</li><li>Brown Sauce</li><li>Burger Relish</li><li>Buffalo</li><li>Burger Sauce</li></ul>
+            <ul class="chips chips--small sauce-chips"><li><button type="button" class="chip-add" data-name="Sauce pot: Chilli Jam" data-price="50" aria-label="Add Chilli Jam sauce pot">+ Chilli Jam</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Sweet Chilli" data-price="50" aria-label="Add Sweet Chilli sauce pot">+ Sweet Chilli</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Onion Chutney" data-price="50" aria-label="Add Onion Chutney sauce pot">+ Onion Chutney</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Horseradish" data-price="50" aria-label="Add Horseradish sauce pot">+ Horseradish</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Blue Cheese" data-price="50" aria-label="Add Blue Cheese sauce pot">+ Blue Cheese</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: HOT Chilli" data-price="50" aria-label="Add HOT Chilli sauce pot">+ HOT Chilli</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: BBQ" data-price="50" aria-label="Add BBQ sauce pot">+ BBQ</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Sriracha" data-price="50" aria-label="Add Sriracha sauce pot">+ Sriracha</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: American Mustard" data-price="50" aria-label="Add American Mustard sauce pot">+ American Mustard</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: English Mustard" data-price="50" aria-label="Add English Mustard sauce pot">+ English Mustard</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Mayo" data-price="50" aria-label="Add Mayo sauce pot">+ Mayo</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Garlic Mayo" data-price="50" aria-label="Add Garlic Mayo sauce pot">+ Garlic Mayo</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Tomato Ketchup" data-price="50" aria-label="Add Tomato Ketchup sauce pot">+ Tomato Ketchup</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Buttermilk Ranch" data-price="50" aria-label="Add Buttermilk Ranch sauce pot">+ Buttermilk Ranch</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Coronation Mayo" data-price="50" aria-label="Add Coronation Mayo sauce pot">+ Coronation Mayo</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Brown Sauce" data-price="50" aria-label="Add Brown Sauce sauce pot">+ Brown Sauce</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Burger Relish" data-price="50" aria-label="Add Burger Relish sauce pot">+ Burger Relish</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Buffalo" data-price="50" aria-label="Add Buffalo sauce pot">+ Buffalo</button></li><li><button type="button" class="chip-add" data-name="Sauce pot: Burger Sauce" data-price="50" aria-label="Add Burger Sauce sauce pot">+ Burger Sauce</button></li></ul>
           </div>
         </div>
       </div>
 
       <div class="menu-note">
-        <p>Phone your order through and we'll have it ready.</p>
+        <p>Tap <b>+ Add</b> on anything to start an order, or just give us a call.</p>
         <a class="btn btn--pink" href="tel:01843313106">Call 01843 313106</a>
       </div>
     </div>
@@ -470,6 +548,188 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
     <p style="margin:0">54 Station Road, Westgate-on-Sea · 01843 313106</p>
       </div>
 </footer>
+
+<div class="basket-bar" id="basket-bar" hidden>
+  <div class="inner">
+    <span class="sum" id="bar-sum">0 items · £0.00</span>
+    <button type="button" class="btn" id="open-basket">View basket</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="drawer-back" id="drawer-back" hidden></div>
+<aside class="drawer" id="drawer" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <h2 id="drawer-title">Your basket</h2>
+    <button type="button" class="x" id="close-basket" aria-label="Close basket">×</button>
+  </div>
+
+  <div class="drawer-body" id="view-basket">
+    <ul class="basket-list" id="basket-list"></ul>
+    <p class="empty" id="basket-empty">Your basket is empty. Tap <b>+ Add</b> on anything on the menu.</p>
+  </div>
+
+  <form class="drawer-body" id="view-checkout" hidden novalidate>
+    <div class="field">
+      <label for="co-name">Name</label>
+      <input type="text" id="co-name" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="co-phone">Phone number</label>
+      <input type="tel" id="co-phone" autocomplete="tel" required>
+    </div>
+    <fieldset class="field">
+      <legend>How do you want it?</legend>
+      <div class="seg">
+        <label class="pick"><input type="radio" name="co-type" id="co-type-collect" value="Collection" checked><span>Collection</span></label>
+        <label class="pick"><input type="radio" name="co-type" id="co-type-eatin" value="Eat in"><span>Eat in</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="co-time">When</label>
+      <select id="co-time">
+        <option>As soon as possible</option>
+        <option>In 30 minutes</option>
+        <option>In 45 minutes</option>
+        <option>In 1 hour</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="co-notes">Notes for the kitchen (optional)</label>
+      <textarea id="co-notes" rows="3" placeholder="Allergies, no onions, extra sauce…"></textarea>
+    </div>
+    <p class="field"><span class="err" id="co-err" hidden></span></p>
+  </form>
+
+  <div class="drawer-body" id="view-done" hidden>
+    <div>
+      <div class="field"><label>Order reference</label></div>
+      <div class="done-ref" id="done-ref"></div>
+    </div>
+    <div class="done-call">
+      <span>Call us to place your order:</span>
+      <span class="big">01843 313106</span>
+      <span>Give us your reference and we'll read it back to you.</span>
+    </div>
+    <ul class="basket-list" id="done-list"></ul>
+    <p id="done-meta" class="empty"></p>
+  </div>
+
+  <div class="drawer-foot" id="drawer-foot">
+    <div class="total-row"><span>Total</span><span id="drawer-total">£0.00</span></div>
+    <button type="button" class="btn btn--pink" id="primary-action">Go to checkout</button>
+    <button type="button" class="btn btn--ghost" id="secondary-action" hidden>Back to basket</button>
+  </div>
+</aside>
+
+<script>
+(function () {
+  var KEY = 'munchbox-basket';
+  var basket = [];
+  try { basket = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { basket = []; }
+  var view = 'basket';
+  var $ = function (id) { return document.getElementById(id); };
+  var gbp = function (p) { return '£' + (p / 100).toFixed(2); };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(basket)); } catch (e) {} }
+  function count() { return basket.reduce(function (n, i) { return n + i.qty; }, 0); }
+  function total() { return basket.reduce(function (n, i) { return n + i.qty * i.price; }, 0); }
+
+  function add(name, price, opts) {
+    var key = name + '|' + (opts || '');
+    var hit = basket.find(function (i) { return i.key === key; });
+    if (hit) hit.qty++; else basket.push({ key: key, name: name, price: price, opts: opts || '', qty: 1 });
+    save(); render(); toast('Added ' + name);
+  }
+
+  var tt;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 1600);
+  }
+
+  function listHTML(editable) {
+    return basket.map(function (i, idx) {
+      return '<li><span class="bn">' + esc(i.name) + (editable ? '' : ' × ' + i.qty) + '</span>' +
+        '<span class="bp">' + gbp(i.price * i.qty) + '</span>' +
+        (i.opts ? '<span class="bo">' + esc(i.opts) + '</span>' : '') +
+        (editable ? '<span class="qty"><button type="button" data-dec="' + idx + '" aria-label="Remove one ' + esc(i.name) + '">−</button><span>' + i.qty + '</span><button type="button" data-inc="' + idx + '" aria-label="Add one ' + esc(i.name) + '">+</button></span>' : '') +
+        '</li>';
+    }).join('');
+  }
+
+  function render() {
+    var n = count();
+    document.body.classList.toggle('has-basket', n > 0);
+    $('basket-bar').hidden = n === 0;
+    $('bar-sum').textContent = n + (n === 1 ? ' item' : ' items') + ' · ' + gbp(total());
+    $('basket-list').innerHTML = listHTML(true);
+    $('basket-empty').hidden = n > 0;
+    $('drawer-total').textContent = gbp(total());
+    $('view-basket').hidden = view !== 'basket';
+    $('view-checkout').hidden = view !== 'checkout';
+    $('view-done').hidden = view !== 'done';
+    $('drawer-title').textContent = view === 'basket' ? 'Your basket' : view === 'checkout' ? 'Checkout' : 'Order ready to call in';
+    var p = $('primary-action'), s = $('secondary-action');
+    p.hidden = false; s.hidden = view === 'basket';
+    if (view === 'basket') { p.textContent = 'Go to checkout'; p.disabled = n === 0; }
+    if (view === 'checkout') { p.textContent = 'Review order'; p.disabled = false; s.textContent = 'Back to basket'; }
+    if (view === 'done') { p.textContent = 'Start a new order'; s.textContent = 'Edit this order'; }
+  }
+
+  function open() { view = view === 'done' ? 'done' : 'basket'; $('drawer').hidden = false; $('drawer-back').hidden = false; render(); $('close-basket').focus(); }
+  function close() { $('drawer').hidden = true; $('drawer-back').hidden = true; }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-price]');
+    if (b && b.dataset.name) {
+      add(b.dataset.name, parseInt(b.dataset.price, 10));
+      b.classList.add('added'); setTimeout(function () { b.classList.remove('added'); }, 500);
+      return;
+    }
+    var inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+    if (inc) { basket[+inc.dataset.inc].qty++; save(); render(); }
+    if (dec) { var i = +dec.dataset.dec; basket[i].qty--; if (basket[i].qty <= 0) basket.splice(i, 1); save(); render(); }
+  });
+
+  $('loaded-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var base = f.querySelector('input[name=base]:checked').value;
+    var top = f.querySelector('input[name=topping]:checked').value;
+    add('Loaded ' + base, 1495, top + ' · ' + f.sauce.value + ' sauce');
+  });
+
+  $('open-basket').addEventListener('click', open);
+  $('close-basket').addEventListener('click', close);
+  $('drawer-back').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('drawer').hidden) close(); });
+
+  $('secondary-action').addEventListener('click', function () { view = view === 'checkout' ? 'basket' : 'checkout'; render(); });
+  $('primary-action').addEventListener('click', function () {
+    if (view === 'basket') { if (count()) { view = 'checkout'; render(); $('co-name').focus(); } return; }
+    if (view === 'checkout') {
+      var name = $('co-name').value.trim(), phone = $('co-phone').value.trim(), err = $('co-err');
+      if (!name || phone.replace(/\D/g, '').length < 10) {
+        err.textContent = !name ? 'Add your name so we know whose order it is.' : 'Add a phone number with at least 10 digits so we can reach you.';
+        err.hidden = false; return;
+      }
+      err.hidden = true;
+      var ref = 'MB-' + String(Date.now()).slice(-4);
+      $('done-ref').textContent = ref;
+      $('done-list').innerHTML = listHTML(false);
+      var type = document.querySelector('input[name=co-type]:checked').value;
+      var notes = $('co-notes').value.trim();
+      $('done-meta').innerHTML = esc(name) + ' · ' + esc(phone) + '<br>' + esc(type) + ', ' + esc($('co-time').value.toLowerCase()) + (notes ? '<br>Notes: ' + esc(notes) : '');
+      view = 'done'; render(); return;
+    }
+    if (view === 'done') { basket = []; save(); view = 'basket'; $('view-checkout').reset(); render(); close(); }
+  });
+
+  render();
+})();
+</script>
 
 </body>
 </html>
