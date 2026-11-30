@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Munch Box</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="The Munch Box, 54 Station Road, Westgate-on-Sea. Munch boxes, loaded nachos, burgers and loaded jacket spuds. Eat in under the neon or take away. Phone orders 01843 313106.">
+<meta name="description" content="The Munch Box, 54 Station Road, Westgate-on-Sea. Munch boxes from £7.95, loaded fries, nachos and jacket potatoes, burgers and box meals. Eat in or take away. Phone orders 01843 313106.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&family=Permanent+Marker&display=swap">
@@ -171,23 +171,54 @@ body::before {
 section { padding-block: clamp(4rem, 9vw, 7rem); }
 .section-head { margin-bottom: 2.5rem; }
 
-/* Menu board: same "> ITEM" style as the shop window decals */
-.board {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem;
-  border-top: 1px solid var(--line);
+/* Menu: real printed menu, laid out like a takeaway board with price leaders */
+.menu-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.jump a {
+  text-decoration: none; font-family: var(--f-head); text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 0.4rem 0.8rem 0.35rem; border: 1px solid var(--line); font-size: 1rem;
 }
-@media (max-width: 640px) { .board { grid-template-columns: minmax(0, 1fr); } }
-.board li {
-  display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
-  padding-block: 1.1rem; border-bottom: 1px solid var(--line); min-width: 0;
+.jump a:hover { border-color: var(--pink); color: var(--pink); }
+.menu-block { margin-top: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 90px; }
+.block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin-bottom: 1.25rem; }
+.block-head h3 { font-size: clamp(2rem, 4.5vw, 2.8rem); display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.block-head p { margin: 0; color: var(--muted); max-width: 60ch; }
+.pr, .pr-big { font-family: var(--f-head); font-variant-numeric: tabular-nums; color: var(--pink); letter-spacing: 0.02em; }
+.pr-big { font-size: 0.8em; }
+.boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.box { background: var(--ink); padding: 1.25rem 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.box-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.box h4 { margin: 0; font-family: var(--f-head); font-weight: 400; text-transform: uppercase; font-size: 1.55rem; line-height: 1; }
+.box .pr { font-size: 1.55rem; }
+.box p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.box--call { background: var(--pink); text-decoration: none; justify-content: center; gap: 0.25rem; }
+.box--call:hover { background: var(--pink-deep); }
+.call-label { font-family: var(--f-brush); font-size: 1.2rem; }
+.call-num { font-family: var(--f-head); font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.serves {
+  align-self: flex-start; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+  padding: 0.15rem 0.5rem; background: var(--pink); color: var(--paper);
 }
-.board li::before { content: ">"; font-family: var(--f-head); color: var(--pink); font-size: 2rem; line-height: 1; }
-.board .name { font-family: var(--f-head); text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; }
-.board .note { color: var(--muted); font-size: 0.95rem; }
-.board .note--pink { color: var(--pink); font-family: var(--f-brush); font-size: 1.05rem; }
+.loaded { border: 2px solid var(--pink); padding: clamp(1.25rem, 3vw, 2rem); }
+.loaded .block-head { margin-bottom: 1.5rem; }
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; }
+@media (max-width: 700px) { .builder { grid-template-columns: minmax(0, 1fr); } }
+.step { margin: 0 0 0.75rem; font-family: var(--f-head); text-transform: uppercase; letter-spacing: 0.05em; font-size: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
+.step b { font-weight: 400; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; background: var(--pink); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips li { border: 1px solid var(--line); padding: 0.35rem 0.75rem; font-weight: 500; background: var(--ink-2); }
+.chips--small li { font-size: 0.92rem; padding: 0.3rem 0.65rem; }
+.menu-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 4rem); }
+@media (max-width: 820px) { .menu-cols { grid-template-columns: minmax(0, 1fr); } }
+.price-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.price-list li { padding-block: 0.7rem; border-bottom: 1px solid var(--line); }
+.line { display: flex; align-items: baseline; gap: 0.6rem; }
+.line .n { font-family: var(--f-head); text-transform: uppercase; font-size: 1.3rem; line-height: 1.1; letter-spacing: 0.01em; }
+.line .dots { flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-0.3em); min-width: 1rem; }
+.line .pr { font-size: 1.3rem; }
+.price-list .d { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.93rem; }
 .menu-note {
-  margin-top: 1.5rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
   color: var(--muted);
 }
@@ -287,7 +318,7 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
     <div class="wrap">
       <div>
         <img class="hero-logo" src="images/logo.png" alt="The Munch Box" width="593" height="444">
-        <h1 id="hero-title">Munch boxes, nachos and burgers on <span class="swipe">Station Road</span></h1>
+        <h1 id="hero-title">Munch boxes, loaded fries and burgers on <span class="swipe">Station Road</span></h1>
         <p class="lede">Takeaway and eat-in in Westgate-on-Sea. Phone your order through, or come in and sit down.</p>
         <div class="hero-actions">
           <a class="btn btn--pink" href="tel:01843313106">
@@ -306,22 +337,58 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
   
   <section id="menu" aria-labelledby="menu-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head menu-head">
         <h2 id="menu-title"><span class="swipe">The menu</span></h2>
+        <nav class="jump" aria-label="Menu sections">
+          <a href="#munch-boxes">Munch Boxes</a><a href="#loaded">Loaded</a><a href="#burgers">Burgers</a><a href="#box-meals">Box Meals</a><a href="#sauces">Sauces</a>
+        </nav>
       </div>
 
-      
-      <ul class="board">
-        <li><span class="name">Munch Boxes</span><span class="note note--pink">the one we're named after</span></li>
-        <li><span class="name">Loaded Nachos</span></li>
-        <li><span class="name">Burgers</span></li>
-        <li><span class="name">Loaded Jacket Spuds</span></li>
-        <li><span class="name">Soft Drinks</span></li>
-        <li><span class="name">Alcohol</span><span class="note">over 18s, eat-in</span></li>
-      </ul>
+      <div class="menu-block" id="munch-boxes">
+        <div class="block-head"><h3>Munch Boxes</h3><p>All loaded come topped with chillis, spring onion, crispy onion, sesame seeds, nacho sauce and a sauce of your choice.</p></div>
+        <div class="boxes">
+<article class="box"><div class="box-top"><h4>The Original</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 burger, 1 wing, pulled pork, 2 onion rings, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The 420</h4><span class="pr">£10.95</span></div><span class="serves">Serves 1</span><p>1 burger, pulled pork, 2 wings, 2 onion rings, mac &amp; cheese, corn, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The Kebab</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>Lamb donner, chicken donner, kofte, flatbread, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The Chicken</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 chicken burger, 4 chicken strips, 6 popcorn chicken, 2 wings, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The HOT Box</h4><span class="pr">£8.95</span></div><span class="serves">Serves 1</span><p>1 chilli burger, 2 wings, 2 chicken strips, chicken donner, lamb donner, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The Veggie</h4><span class="pr">£7.95</span></div><span class="serves">Serves 1</span><p>1 veggie burger, 1 halloumi, 2 onion rings, 2 mozzarella sticks, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The BIG Cheese Box</h4><span class="pr">£7.95</span></div><span class="serves">Serves 1</span><p>Mac &amp; cheese, 2 chicken strips, 2 halloumi, 2 mozzarella sticks, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The Combo</h4><span class="pr">£15.95</span></div><span class="serves">Serves 2</span><p>2 burgers, pulled pork, 2 wings, 4 halloumi, 4 mozzarella sticks, 2 corn, 4 onion rings, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The Boneless</h4><span class="pr">£15.95</span></div><span class="serves">Serves 2</span><p>2 chicken burgers, 10 popcorn chicken, 6 nuggets, 6 chicken strips, 6 mozzarella sticks, mac &amp; cheese, 2 corn, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The Meaty</h4><span class="pr">£25.95</span></div><span class="serves">Serves 3</span><p>1 burger, 1 chilli burger, 1 chicken burger, 6 wings, pulled pork, pulled chicken, 6 onion rings, 6 boneless strips, 6 mozzarella sticks, 6 halloumi, 3 corn, coleslaw, fries</p></article>
+<article class="box"><div class="box-top"><h4>The Burger Box</h4><span class="pr">£19.95</span></div><span class="serves">Serves 4</span><p>1 pulled pork burger, 1 chilli burger, 1 chicken burger, 1 cheeseburger, loaded fries, coleslaw</p></article>
+<a class="box box--call" href="tel:01843313106"><span class="call-label">Phone orders</span><span class="call-num">01843 313106</span></a>
+        </div>
+      </div>
+
+      <div class="menu-block loaded" id="loaded">
+        <div class="block-head"><h3>Loaded <span class="pr-big">£14.95</span></h3><p>Topped with chillis, spring onion, crispy onion, sesame seeds, nacho sauce and a sauce of your choice.</p></div>
+        <div class="builder">
+          <div><p class="step"><b>1</b> Choose a base</p><ul class="chips"><li>Fries</li><li>Nachos</li><li>Mac &amp; Cheese</li><li>Jacket Potato</li></ul></div>
+          <div><p class="step"><b>2</b> Choose a topping</p><ul class="chips"><li>Cheese &amp; Bacon</li><li>Southern Fried</li><li>Pulled Pork</li><li>Cheeseburger</li><li>Chicken Donner</li><li>Halloumi</li><li>Lamb Donner</li><li>Steak &amp; Cheese</li><li>Mixed Donner</li><li>Mac &amp; Cheese</li><li>Pulled Chicken</li><li>Blue Cheese &amp; Bacon</li></ul></div>
+        </div>
+      </div>
+
+      <div class="menu-cols">
+        <div class="menu-block" id="burgers">
+          <div class="block-head"><h3>Burgers</h3><p>All burgers come with cheese, salad, sauce and small fries.</p></div>
+          <ul class="price-list"><li><div class="line"><span class="n">Classic</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 patty, cheese</p></li><li><div class="line"><span class="n">Double</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 patties, cheese</p></li><li><div class="line"><span class="n">Triple</span><span class="dots" aria-hidden="true"></span><span class="pr">£10.95</span></div><p class="d">3 patties, cheese</p></li><li><div class="line"><span class="n">The BIG Cheese</span><span class="dots" aria-hidden="true"></span><span class="pr">£12.95</span></div><p class="d">4 patties, cheese</p></li><li><div class="line"><span class="n">The Hog &amp; Bull</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 patty, 4 bacon, cheese</p></li><li><div class="line"><span class="n">The Crispy Chick</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 chicken thigh, cheese</p></li><li><div class="line"><span class="n">Double Crispy Chick</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 chicken thighs, cheese</p></li><li><div class="line"><span class="n">The Dirty Bird</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 chicken thigh, 4 bacon, cheese</p></li><li><div class="line"><span class="n">The Oumi Burger</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">1 thick slice of halloumi, cheese</p></li><li><div class="line"><span class="n">The McDaddy</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, mac &amp; cheese</p></li><li><div class="line"><span class="n">The Green Machine</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">1 veggie patty</p></li><li><div class="line"><span class="n">Chilli Burger</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">1 patty, cheese</p></li><li><div class="line"><span class="n">Double Chilli</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">2 patties, cheese</p></li><li><div class="line"><span class="n">Pulled Pork</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, pulled pork, cheese</p></li><li><div class="line"><span class="n">Pulled Chicken</span><span class="dots" aria-hidden="true"></span><span class="pr">£8.95</span></div><p class="d">1 patty, pulled chicken, cheese</p></li></ul>
+        </div>
+        <div>
+          <div class="menu-block" id="box-meals">
+            <div class="block-head"><h3>Box Meals</h3><p>All sets come with a can of drink.</p></div>
+            <ul class="price-list"><li><div class="line"><span class="n">Set 1</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">3 chicken wings, fries</p></li><li><div class="line"><span class="n">Set 2</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">3 boneless strips, fries</p></li><li><div class="line"><span class="n">Set 3</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">2 wings, 2 boneless strips, fries</p></li><li><div class="line"><span class="n">Set 4</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">10 popcorn chicken, fries</p></li><li><div class="line"><span class="n">Set 5</span><span class="dots" aria-hidden="true"></span><span class="pr">£5.95</span></div><p class="d">6 nuggets, fries</p></li><li><div class="line"><span class="n">Set 6</span><span class="dots" aria-hidden="true"></span><span class="pr">£6.95</span></div><p class="d">10 popcorn chicken, 5 nuggets, fries</p></li><li><div class="line"><span class="n">Set 7</span><span class="dots" aria-hidden="true"></span><span class="pr">£7.95</span></div><p class="d">1 wing, 1 boneless strip, 10 popcorn chicken, 2 nuggets, fries</p></li></ul>
+          </div>
+          <div class="menu-block" id="sauces">
+            <div class="block-head"><h3>Sauces <span class="pr-big">50p a pot</span></h3></div>
+            <ul class="chips chips--small"><li>Chilli Jam</li><li>Sweet Chilli</li><li>Onion Chutney</li><li>Horseradish</li><li>Blue Cheese</li><li>HOT Chilli</li><li>BBQ</li><li>Sriracha</li><li>American Mustard</li><li>English Mustard</li><li>Mayo</li><li>Garlic Mayo</li><li>Tomato Ketchup</li><li>Buttermilk Ranch</li><li>Coronation Mayo</li><li>Brown Sauce</li><li>Burger Relish</li><li>Buffalo</li><li>Burger Sauce</li></ul>
+          </div>
+        </div>
+      </div>
 
       <div class="menu-note">
-        <p>Call us for the full menu and prices.</p>
+        <p>Phone your order through and we'll have it ready.</p>
         <a class="btn btn--pink" href="tel:01843313106">Call 01843 313106</a>
       </div>
     </div>
